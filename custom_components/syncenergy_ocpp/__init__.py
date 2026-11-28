@@ -20,6 +20,7 @@ import voluptuous as vol
 from ocpp.v16.enums import AuthorizationStatus
 
 from .legacy import CONF_IMPORTED_FROM, async_adopt_legacy
+from .old_actions import async_setup_old_action_check
 from .api import (
     CentralSystem,
     CHRGR_SERVICE_DATA_SCHEMA,
@@ -307,6 +308,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         async_adopt_legacy(hass, entry, legacy_entry_id)
         data = {k: v for k, v in entry.data.items() if k != CONF_IMPORTED_FROM}
         hass.config_entries.async_update_entry(entry, data=data)
+    # List automations and scripts that still call the old domain's actions.
+    async_setup_old_action_check(hass, entry)
 
     central_sys = await CentralSystem.create(hass, entry)
 

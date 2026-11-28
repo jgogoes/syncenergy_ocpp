@@ -33,7 +33,8 @@ extra controls for Sync Energy hardware. Everything upstream does, this does too
   Clamp switch no longer appears on other chargers.
 - **One-click diagnostics** for support and compatibility reports, with no
   charge point id, serial number or password in the file.
-- **Guided import** from the old `ocpp` setup.
+- **Guided import** from the old `ocpp` setup. Afterwards, Settings → Repairs
+  lists any automations and scripts that still use the old action names.
 
 > Developed and measured against a **SyncEV EVSC7S** (firmware
 > `RD0045-V1.02-S1.01`) driven by evcc. Base: upstream **v0.12.3** (main at `c514238`).

@@ -14,7 +14,9 @@ listed, and lets it be installed next to upstream.
 ## What carries over
 
 The guided import was tested in the Home Assistant test environment
-(Home Assistant 2026.10):
+(Home Assistant 2026.10), and on a real Home Assistant 2026.11.3 with a
+Sync Energy EVSC7S, where all entity IDs, history and long-term energy
+statistics carried over:
 
 - Your central system and charger settings
 - Your devices, and the entity IDs of your entities, including IDs you
@@ -23,6 +25,7 @@ The guided import was tested in the Home Assistant test environment
   against the entity ID
 - Areas, labels and names you gave devices and entities stay on the same
   registry entries
+- Which entities you exposed to voice assistants
 
 ## What you must change yourself
 
@@ -31,8 +34,16 @@ The guided import was tested in the Home Assistant test environment
   Update your automations and scripts.
 - **The authorization event** is now `syncenergy_ocpp_authorization`
   (was `ocpp_authorization`).
-- **evcc or other tools** that call Home Assistant actions by name need the
-  same change. Entity IDs do not change.
+- **Other tools** that call Home Assistant actions by name (for example
+  Node-RED flows) need the same change.
+- **evcc** needs no change if it uses its Home Assistant charger template:
+  that template uses only entity IDs
+  ([evcc docs](https://docs.evcc.io/en/chargers/home-assistant-charger)), and
+  entity IDs do not change.
+
+After the move, **Settings → Repairs** lists every automation and script
+that still uses an old action or the old event. The message goes away when
+none are left. It only reads your automations; it never changes them.
 
 ## Steps
 
@@ -64,7 +75,8 @@ the same time. Do the steps in this order.
      to disable it first.
 7. **Check that the charger reconnects.** The port and path are unchanged,
    so nothing changes on the charger.
-8. **Update your automations** (see above).
+8. **Update your automations** (see above). Settings → Repairs lists the
+   ones that still use the old names.
 9. **Remove the old setup.** Delete the disabled OCPP entry, then remove
    **OCPP - BG Sync EV** in the Marketplace. Your moved devices and entities
    stay with the new integration.

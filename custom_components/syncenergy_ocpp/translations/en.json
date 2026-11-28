@@ -208,5 +208,11 @@
         "abort": {
             "no_charge_points": "No charge point has connected to this central system yet, so there is nothing to configure."
         }
+    },
+    "issues": {
+        "old_actions_in_use": {
+            "title": "Automations or scripts still use the old OCPP actions",
+            "description": "These automations or scripts still call an action of the old `ocpp` integration, or listen for its `ocpp_authorization` event. Those names no longer work after the move to this integration:\n\n{items}\n\nChange each one to the new name, for example `{domain}.set_charge_rate` instead of `ocpp.set_charge_rate`, and `{domain}_authorization` instead of `ocpp_authorization`. Entity IDs did not change. This message goes away when none are left. Select **Learn more** for details."
+        }
     }
 }
