@@ -37,7 +37,7 @@ extra controls for Sync Energy hardware. Everything upstream does, this does too
   lists any automations and scripts that still use the old action names.
 
 > Developed and measured against a **SyncEV EVSC7S** (firmware
-> `RD0045-V1.02-S1.01`) driven by evcc. Base: upstream **v0.12.3** (main at `c514238`).
+> `RD0045-V1.02-S1.01`) driven by evcc. Base: upstream `c514238`, released upstream as **v0.13.0**.
 
 ## Why this fork
 
@@ -133,7 +133,8 @@ For general OCPP setup, upstream's docs still apply:
 
 ## Credit
 
-All the real work is [lbbrhzn](https://github.com/lbbrhzn)'s and the
+All the real work is [lbbrhzn](https://github.com/lbbrhzn)'s,
+[drc38](https://github.com/drc38)'s and the other
 [contributors](https://github.com/lbbrhzn/ocpp/graphs/contributors) to upstream,
 built on the [Python OCPP package](https://github.com/mobilityhouse/ocpp). This
 fork is a thin layer of hardware-specific fixes on top.
