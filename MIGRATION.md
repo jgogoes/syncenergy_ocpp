@@ -7,16 +7,28 @@ for this project before 2.0.0 and for upstream
 
 ## Why the change
 
-The Home Assistant Marketplace lists only one integration per domain, and
-upstream already uses `ocpp`. A domain of its own lets this integration be
-listed, and lets it be installed next to upstream.
+- **To be listed in the Home Assistant Marketplace.** The Marketplace lists
+  only one integration per domain, and upstream already uses `ocpp`. With a
+  domain of its own, this integration can be listed, so you can find and
+  update it there without adding a custom repository.
+- **To run next to upstream.** With its own domain it no longer clashes with
+  [lbbrhzn/ocpp](https://github.com/lbbrhzn/ocpp).
+- **The new features come only with the new domain.** Sync chargers are
+  detected by themselves with no file edits, the Sync controls appear only
+  where your charger supports them, diagnostics leave out your charger's id
+  and serial number, and Settings → Repairs points out automations that
+  still use the old action names.
+- **The old integration stops here.** Version 1.2.0 is the last release of
+  the old `ocpp` version. New fixes and features go into this one.
 
 ## What carries over
 
 The guided import was tested in the Home Assistant test environment
 (Home Assistant 2026.10), and on a real Home Assistant 2026.11.3 with a
 Sync Energy EVSC7S, where all entity IDs, history and long-term energy
-statistics carried over:
+statistics carried over. The direct move from version 1.1.1 to 2.0.0 was
+also tested on a fresh Home Assistant 2026.11.3 with a simulated Sync
+charger, with the same result. What carries over:
 
 - Your central system and charger settings
 - Your devices, and the entity IDs of your entities, including IDs you
@@ -77,9 +89,15 @@ the same time. Do the steps in this order.
    so nothing changes on the charger.
 8. **Update your automations** (see above). Settings → Repairs lists the
    ones that still use the old names.
-9. **Remove the old setup.** Delete the disabled OCPP entry, then remove
-   **OCPP - BG Sync EV** in the Marketplace. Your moved devices and entities
-   stay with the new integration.
+9. **Remove the old setup.**
+   - Settings → Devices & services → OCPP → three dots → **Delete** the
+     disabled entry. Your moved devices and entities stay with the new
+     integration.
+   - In the Marketplace, open **OCPP - BG Sync EV** and remove it.
+   - Optional: in the Marketplace's three-dot menu → **Custom
+     repositories**, remove `https://github.com/jgogoes/hass_ocpp_bg_sync_ev`.
+   - Check the configuration and restart Home Assistant once more. The old
+     code stays loaded until the next restart.
 
 Do not use the Marketplace's **Delete and uninstall** on the old
 integration before step 6: it deletes the old setup, and then there is
