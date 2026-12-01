@@ -111,7 +111,7 @@ sent. The charging-profile fixes are general.
 | Model | Status |
 |---|---|
 | EVSC7S | Confirmed (developed and measured on it) |
-| EVWC2T7G | Reported working by a user |
+| EVWC2T7G, EVWC2S7G | Reported working by a user |
 | EVT77G, EVT77GG, EVWC2T7GG, EVL7PS(G), EVL7MS(G), EVLR7MS(G), EVLS7MS(G) | Expected to work, untested |
 
 **Sync charger not detected, or not in the table?** Please help by sending a

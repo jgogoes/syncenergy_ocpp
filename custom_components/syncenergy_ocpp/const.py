@@ -101,8 +101,8 @@ SYNCEV_VENDOR_NAMES = ("sync energy", "sync ev", "syncev")
 # Fallback for a Sync charger whose vendor string does not match: the model
 # family, compared without case and without a "-NN" revision suffix (so
 # "EVWC2T7G-03" matches "EVWC2T7G"). EVSC7S is confirmed on real hardware.
-# EVWC2T7G is reported working by a user (discussion #12). The others are in
-# the same range and not individually tested.
+# EVWC2T7G is reported working by a user (discussion #12), and EVWC2S7G
+# (issue #6). The others are in the same range and not individually tested.
 SYNCEV_KNOWN_MODELS = [
     "EVSC7S",
     "EVL7PS",
@@ -115,6 +115,7 @@ SYNCEV_KNOWN_MODELS = [
     "EVLS7MSG",
     "EVT77G",
     "EVT77GG",
+    "EVWC2S7G",
     "EVWC2T7G",
     "EVWC2T7GG",
 ]
