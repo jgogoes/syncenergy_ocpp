@@ -50,6 +50,7 @@ def _charge_point(vendor=None, model=None):
     ("model", "family"),
     [
         ("EVSC7S", "EVSC7S"),
+        ("evwc2s7g-01", "EVWC2S7G"),
         ("evwc2t7g-03", "EVWC2T7G"),
         ("EVT77G-02", "EVT77G"),
         ("EVWC2T7GG", "EVWC2T7GG"),
@@ -69,6 +70,7 @@ def test_model_family_drops_only_a_numeric_revision(model, family):
     ("vendor", "model", "expected"),
     [
         ("Sync Energy", "ANYTHING", True),
+        ("Wallbox", "EVWC2S7G-01", True),  # model fallback, suffix ignored
         ("Wallbox", "EVWC2T7G-02", True),  # model fallback, suffix ignored
         ("Wallbox", "EVWC2T7G", True),
         (None, "EVSC7S", True),
