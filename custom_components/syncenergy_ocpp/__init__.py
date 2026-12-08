@@ -14,6 +14,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import slugify
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers import device_registry
+from homeassistant.helpers.service import async_register_admin_service
 import homeassistant.helpers.config_validation as cv
 import voluptuous as vol
 
@@ -241,7 +242,8 @@ def _register_domain_services(hass: HomeAssistant) -> list[str]:
         csvcs.service_get_diagnostics,
     ]
 
-    hass.services.async_register(
+    async_register_admin_service(
+        hass,
         DOMAIN,
         csvcs.service_configure,
         _route_configure,
@@ -255,7 +257,8 @@ def _register_domain_services(hass: HomeAssistant) -> list[str]:
         GCONF_SERVICE_DATA_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )
-    hass.services.async_register(
+    async_register_admin_service(
+        hass,
         DOMAIN,
         csvcs.service_data_transfer,
         _route_data_transfer,
@@ -279,7 +282,8 @@ def _register_domain_services(hass: HomeAssistant) -> list[str]:
         _route_set_charge_rate,
         CHRGR_SERVICE_DATA_SCHEMA,
     )
-    hass.services.async_register(
+    async_register_admin_service(
+        hass,
         DOMAIN,
         csvcs.service_update_firmware,
         _route_update_firmware,

@@ -70,6 +70,9 @@ If your integration shows extra attributes on the connector status sensor like a
 * **Charge Control switch**<br>
   Turning off ends the ongoing charging session (remote stop). The connector typically transitions to `Finishing` and then back to its normal idle state once the cable is unplugged. Turning the switch on again resets the session metrics; the charger returns to its previous state (this does not force a new session to start).
 
+## Admin-only actions
+
+The `configure`, `data_transfer`, and `update_firmware` actions are admin-only. A call from a non-admin user fails with "Unauthorized"; this includes a script started by a non-admin user. Automations are not affected because they run without a user. All other actions are open to every user.
 
 
 ## Authorization events
