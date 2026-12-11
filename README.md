@@ -79,12 +79,17 @@ that used to trip a `C1249 Too Many Wake-Up Requests` fault on a VW ID.3.
 
 ## Installing
 
-Until the Marketplace listing is approved, add it as a custom repository:
+The integration is in the HACS default list.
+
+1. Open HACS and search for **Sync Energy**
+2. Open **OCPP for Sync Energy chargers**, download it, then restart Home Assistant
+3. **Settings → Devices & services → Add integration → OCPP for Sync Energy chargers**
+
+If it does not show in the search, add it as a custom repository:
 
 1. HACS → three-dot menu → **Custom repositories**
 2. Add `https://github.com/jgogoes/syncenergy_ocpp`, type **Integration**
-3. Search for **Sync Energy**, download it, then restart Home Assistant
-4. **Settings → Devices & services → Add integration → OCPP for Sync Energy chargers**
+3. Continue from step 2 above
 
 Or copy `custom_components/syncenergy_ocpp/` into your
 `config/custom_components/` folder and restart.
