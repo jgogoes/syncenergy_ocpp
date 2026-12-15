@@ -1,0 +1,35 @@
+name: Validate
+
+# Nightly HACS and hassfest checks. HACS validation also depends on HACS
+# itself and on the repository settings, so this catches breakage that
+# no push would trigger. Push and PR runs stay in tests.yaml.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hacs:
+    runs-on: "ubuntu-latest"
+    name: HACS
+    steps:
+      - name: Check out the repository
+        uses: "actions/checkout@v7"
+
+      - name: HACS validation
+        uses: "hacs/action@main"
+        with:
+          category: "integration"
+
+  hassfest:
+    runs-on: "ubuntu-latest"
+    name: Hassfest
+    steps:
+      - name: Check out the repository
+        uses: "actions/checkout@v7"
+
+      - name: Hassfest validation
+        uses: "home-assistant/actions/hassfest@master"

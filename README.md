@@ -2,6 +2,10 @@
 
 # OCPP for Sync Energy chargers (BG SyncEV)
 
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
+[![GitHub release](https://img.shields.io/github/v/release/jgogoes/syncenergy_ocpp)](https://github.com/jgogoes/syncenergy_ocpp/releases)
+[![Validate](https://github.com/jgogoes/syncenergy_ocpp/actions/workflows/validate.yml/badge.svg)](https://github.com/jgogoes/syncenergy_ocpp/actions/workflows/validate.yml)
+
 A Home Assistant integration for **Sync Energy** EV chargers, also sold as
 **BG SyncEV** and **SyncEV**. It talks to the charger directly over OCPP, on
 your own network, with no cloud account needed.
@@ -81,9 +85,17 @@ that used to trip a `C1249 Too Many Wake-Up Requests` fault on a VW ID.3.
 
 The integration is in the HACS default list.
 
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jgogoes&repository=syncenergy_ocpp&category=integration)
+
+Or by hand:
+
 1. Open HACS and search for **Sync Energy**
 2. Open **OCPP for Sync Energy chargers**, download it, then restart Home Assistant
 3. **Settings → Devices & services → Add integration → OCPP for Sync Energy chargers**
+
+After the restart, this button starts the setup:
+
+[![Open your Home Assistant instance and start setting up OCPP for Sync Energy chargers.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=syncenergy_ocpp)
 
 If it does not show in the search, add it as a custom repository:
 
