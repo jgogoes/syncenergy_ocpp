@@ -2,6 +2,10 @@
 
 # OCPP for Sync Energy chargers (BG SyncEV)
 
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
+[![GitHub release](https://img.shields.io/github/v/release/jgogoes/syncenergy_ocpp)](https://github.com/jgogoes/syncenergy_ocpp/releases)
+[![Validate](https://github.com/jgogoes/syncenergy_ocpp/actions/workflows/validate.yml/badge.svg)](https://github.com/jgogoes/syncenergy_ocpp/actions/workflows/validate.yml)
+
 A Home Assistant integration for **Sync Energy** EV chargers, also sold as
 **BG SyncEV** and **SyncEV**. It talks to the charger directly over OCPP, on
 your own network, with no cloud account needed.
@@ -48,11 +52,11 @@ separate causes, all confirmed on real hardware:
 |---|---|
 | The charger rejects the stack level upstream sends. It reports `ChargeProfileMaxStackLevel` 5 and refuses every profile at 5, accepting 0–4. | The ceiling and the in-session profile **never applied at all**. |
 | OCPP requires charge limits be a multiple of 0.1 A, and upstream sends raw floats. | evcc's values (e.g. `11.653986956521738`) were rejected before leaving Home Assistant, surfacing as **HTTP 500 errors**. |
-| The station ceiling was rewritten to the live target on every change. | A stale lower value silently **capped the session** — a 6 A ceiling held a 16 A limit down to 6 A. |
+| The station ceiling was rewritten to the live target on every change. | A stale lower value silently **capped the session**: a 6 A ceiling held a 16 A limit down to 6 A. |
 
 All three are fixed. The charger also floors requests to whole amps (10.9 A
-behaves as 10 A), so requests that cannot change anything are no longer sent —
-which matters when a solar controller recalculates every few seconds.
+behaves as 10 A), so requests that cannot change anything are no longer sent.
+This matters when a solar controller recalculates every few seconds.
 
 ## What you get beyond upstream
 
@@ -63,7 +67,7 @@ which matters when a solar controller recalculates every few seconds.
 - Indicator LED Brightness
 - Auto-Unlock on Unplug
 - Enable CT Clamp
-- Charge When Plugged In — the charger authorises itself on plug-in, no server
+- Charge When Plugged In: the charger authorises itself on plug-in, no server
   needed. Note this competes with smart charging rather than complementing it.
 
 **Extra sensors:** House Current and House Voltage from the charger's CT clamp,
@@ -74,17 +78,30 @@ which upstream receives and discards.
 by default instead of sitting permanently `unavailable`.
 
 **Fewer surprises:** no more persistent notification on every restart about a
-read-only setting, and reconnecting mid-session no longer interrupts a charge —
+read-only setting, and reconnecting mid-session no longer interrupts a charge;
 that used to trip a `C1249 Too Many Wake-Up Requests` fault on a VW ID.3.
 
 ## Installing
 
-Until the Marketplace listing is approved, add it as a custom repository:
+The integration is in the HACS default list.
+
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jgogoes&repository=syncenergy_ocpp&category=integration)
+
+Or by hand:
+
+1. Open HACS and search for **Sync Energy**
+2. Open **OCPP for Sync Energy chargers**, download it, then restart Home Assistant
+3. **Settings → Devices & services → Add integration → OCPP for Sync Energy chargers**
+
+After the restart, this button starts the setup:
+
+[![Open your Home Assistant instance and start setting up OCPP for Sync Energy chargers.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=syncenergy_ocpp)
+
+If it does not show in the search, add it as a custom repository:
 
 1. HACS → three-dot menu → **Custom repositories**
 2. Add `https://github.com/jgogoes/syncenergy_ocpp`, type **Integration**
-3. Search for **Sync Energy**, download it, then restart Home Assistant
-4. **Settings → Devices & services → Add integration → OCPP for Sync Energy chargers**
+3. Continue from step 2 above
 
 Or copy `custom_components/syncenergy_ocpp/` into your
 `config/custom_components/` folder and restart.
@@ -123,9 +140,9 @@ contains no charge point id, serial number or password.
 ## Documentation
 
 - **[MIGRATION.md](MIGRATION.md)**: moving from the old `ocpp` domain
-- **[FORK.md](FORK.md)** — what changed and why, including things deliberately
+- **[FORK.md](FORK.md)**: what changed and why, including things deliberately
   *not* changed
-- **[HARDWARE-FINDINGS.md](HARDWARE-FINDINGS.md)** — the raw measurements every
+- **[HARDWARE-FINDINGS.md](HARDWARE-FINDINGS.md)**: the raw measurements every
   fix is based on, so you can check the reasoning rather than trust it
 
 For general OCPP setup, upstream's docs still apply:

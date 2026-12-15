@@ -70,11 +70,10 @@ the same time. Do the steps in this order.
 1. **Back up Home Assistant.** Settings → System → Backups.
 2. **Update the old integration** to its latest version (1.2.0), and
    restart. The import accepts only a setup saved by a current version.
-3. **Install the new integration.** In the Marketplace (or HACS), add the
-   repository `https://github.com/jgogoes/syncenergy_ocpp` as a custom
-   repository of type **Integration** (not needed once it is listed in the
-   Marketplace), then download **OCPP for Sync Energy chargers**. Do not add
-   it in Devices & services yet.
+3. **Install the new integration.** In HACS, search for **Sync Energy** and
+   download **OCPP for Sync Energy chargers**. If it does not show, add
+   `https://github.com/jgogoes/syncenergy_ocpp` as a custom repository of
+   type **Integration** first. Do not add it in Devices & services yet.
 4. **Check the configuration, then restart Home Assistant.** For example
    with `ha core check` before the restart.
 5. **Disable the old integration.** Settings → Devices & services → OCPP →
