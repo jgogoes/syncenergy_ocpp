@@ -52,11 +52,11 @@ separate causes, all confirmed on real hardware:
 |---|---|
 | The charger rejects the stack level upstream sends. It reports `ChargeProfileMaxStackLevel` 5 and refuses every profile at 5, accepting 0–4. | The ceiling and the in-session profile **never applied at all**. |
 | OCPP requires charge limits be a multiple of 0.1 A, and upstream sends raw floats. | evcc's values (e.g. `11.653986956521738`) were rejected before leaving Home Assistant, surfacing as **HTTP 500 errors**. |
-| The station ceiling was rewritten to the live target on every change. | A stale lower value silently **capped the session** — a 6 A ceiling held a 16 A limit down to 6 A. |
+| The station ceiling was rewritten to the live target on every change. | A stale lower value silently **capped the session**: a 6 A ceiling held a 16 A limit down to 6 A. |
 
 All three are fixed. The charger also floors requests to whole amps (10.9 A
-behaves as 10 A), so requests that cannot change anything are no longer sent —
-which matters when a solar controller recalculates every few seconds.
+behaves as 10 A), so requests that cannot change anything are no longer sent.
+This matters when a solar controller recalculates every few seconds.
 
 ## What you get beyond upstream
 
@@ -67,7 +67,7 @@ which matters when a solar controller recalculates every few seconds.
 - Indicator LED Brightness
 - Auto-Unlock on Unplug
 - Enable CT Clamp
-- Charge When Plugged In — the charger authorises itself on plug-in, no server
+- Charge When Plugged In: the charger authorises itself on plug-in, no server
   needed. Note this competes with smart charging rather than complementing it.
 
 **Extra sensors:** House Current and House Voltage from the charger's CT clamp,
@@ -78,7 +78,7 @@ which upstream receives and discards.
 by default instead of sitting permanently `unavailable`.
 
 **Fewer surprises:** no more persistent notification on every restart about a
-read-only setting, and reconnecting mid-session no longer interrupts a charge —
+read-only setting, and reconnecting mid-session no longer interrupts a charge;
 that used to trip a `C1249 Too Many Wake-Up Requests` fault on a VW ID.3.
 
 ## Installing
@@ -140,9 +140,9 @@ contains no charge point id, serial number or password.
 ## Documentation
 
 - **[MIGRATION.md](MIGRATION.md)**: moving from the old `ocpp` domain
-- **[FORK.md](FORK.md)** — what changed and why, including things deliberately
+- **[FORK.md](FORK.md)**: what changed and why, including things deliberately
   *not* changed
-- **[HARDWARE-FINDINGS.md](HARDWARE-FINDINGS.md)** — the raw measurements every
+- **[HARDWARE-FINDINGS.md](HARDWARE-FINDINGS.md)**: the raw measurements every
   fix is based on, so you can check the reasoning rather than trust it
 
 For general OCPP setup, upstream's docs still apply:
